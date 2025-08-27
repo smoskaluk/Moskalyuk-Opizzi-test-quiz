@@ -1,0 +1,45 @@
+List modules or flows that could be indirectly affected
+
+1. Campaign Management
+Campaign creation & scheduling logic (must correctly calculate available routes).
+Campaign start/end validation (ensuring reassignment doesn’t bypass restrictions).
+
+2. Agent Scheduling & Workload
+Agent availability calendar (conflicts or double-bookings).
+Shift management (if tied to route assignments).
+
+3. Route Assignment Engine
+Original assignment logic (might be overridden by reassignment rules).
+Bulk assignment workflows (if used in onboarding agents).
+
+4. Audit & Logging System
+Central logging service (new events must not break existing logging format).
+Reports & dashboards that rely on assignment history.
+
+5. Notifications & Email Service
+Email templates and delivery queues (load increase if many reassignments happen).
+Agent communication preferences (opt-outs might interfere).
+
+6. Permissions & Roles
+Admin/Manager/Agent role boundaries.
+UI visibility of buttons/actions based on role.
+
+7. Analytics & Reporting
+KPIs for agent utilization, route completion, campaign performance.
+Historical reports (must include reassigned routes correctly).
+
+8. Time & Calendar Handling
+Time zone conversions (global campaigns).
+Daylight Saving Time (DST) edge cases.
+
+9. Mobile App
+Agent-side route visibility (new assignments appear correctly).
+Push notifications for reassignment confirmation.
+
+⚠️ Regression Hotspots to Pay Special Attention To:
+
+Cross-campaign scheduling logic (high risk of hidden overlaps).
+
+Email/audit systems (compliance-critical).
+
+Route lock enforcement (data integrity issue if broken).

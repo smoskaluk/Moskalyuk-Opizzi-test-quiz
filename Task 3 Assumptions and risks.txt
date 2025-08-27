@@ -1,0 +1,17 @@
+Assumptions & Risks
+
+1. Reassignment is allowed up to the last minute before the start time.
+Risk - Agent can be reassigned in last moment and he/she may not have time to read email and be ready for taking the route
+2. Boundary condition: if one route ends at 12:00 and another starts at 12:00 → not overlapping.
+Risk - assignment new route to same agent who had worked long day before 
+3. Audit Logging & Email Notifications - Both are triggered immediately upon a successful reassignment.
+Risk - Email delivery is assumed successful if no error is displayed in the UI (no retry mechanism covered in scope).
+Silent failures in audit logging or email notifications could lead to compliance and accountability issues.
+4. Weak Lock Enforcement
+Risk - If the 24-hour lock is not strictly enforced on the API level, multiple managers may override routes in parallel.
+5. Time Zone Discrepancies
+Risk - Incorrect handling of UTC vs local times may lead to wrongful validation near campaign start/end boundaries.
+6. Scalability / Bulk Operations
+Risk - The feature is assumed to work per-route. If bulk reassignment is introduced, partial overlaps or missed validations may occur.
+7. Security Risks
+If permission checks are not enforced properly, non-manager roles could exploit API endpoints to reassign routes.

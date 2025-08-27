@@ -1,0 +1,43 @@
+Bug Report
+
+ID: BUG-001
+Title: Route reassignment allowed to agent with overlapping schedule in another campaign
+Severity: High
+Priority: P1
+Reported By: Viacheslav Moskalyuk
+
+Environment:
+App Version: Admin Dashboard v1
+Browser: Chrome 139.0 (Windows 10)
+Backend: API v2.4
+Date Reported: 2025-08-27
+
+Preconditions
+Campaign A (future start date: 2025-09-10) has Route R1 assigned to Agent A (2025-09-10 10:00–12:00, Indoor).
+Campaign C (future start date: 2025-09-15) has Route R6 assigned to Agent B (2025-09-15 11:00–13:00, Indoor).
+Both campaigns exist in the dashboard.
+Admin User is logged in Admin Dashboard with Manager role.
+
+Steps to Reproduce
+1. Open Admin Dashboard → Routes Management.
+2. Select Campaign A → Route R1 
+3. Verify R1 alreday assigned to Agent A.
+4. Click Assign Route button.
+5. Select Agent B as the new assignee.
+6. Save the reassignment.
+
+Expected Result
+1. System should block the reassignment because Agent B already has an overlapping Indoor route (R6) at the same time in another campaign.
+2. Validation message should display: “Reassignment failed: Agent has conflicting route schedule.”
+3. No email or audit log should be created.
+
+Actual Result
+1. System allowed the reassignment.
+2. Audit log entry created.
+3. Confirmation emails were sent to both agents.
+4. Agent B now has two overlapping Indoor routes assigned, causing scheduling conflict.
+
+Attachments
+Screenshot of reassignment confirmation ✅
+Logs from backend API call (POST /reassign) ✅
+Test Data: R1 → Agent A → Reassigned to Agent B ✅

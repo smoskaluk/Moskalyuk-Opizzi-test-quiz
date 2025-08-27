@@ -1,0 +1,446 @@
+{
+	"info": {
+		"_postman_id": "9fdc72e0-e311-410a-af9c-cc9f4314c5f5",
+		"name": "Opizzi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15058208"
+	},
+	"item": [
+		{
+			"name": "referencedata",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const schemaReferenceData = {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"        \"ChargerTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"        \"ConnectionTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"        \"CurrentTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"        \"Countries\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"ISOCode\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"        \"DataProviders\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"        \"Operators\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"        \"StatusTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"         \"SubmissionStatusTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"         \"UsageTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"         \"UserCommentTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"         \"CheckinStatusTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"         \"DataTypes\": {\r",
+							"            \"type\": \"array\",\r",
+							"            \"items\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"ID\": { \"type\": \"number\" },\r",
+							"                    \"Title\": { \"type\": \"string\" }\r",
+							"                },\r",
+							"                \"required\": [\"ID\", \"Title\"]\r",
+							"            }\r",
+							"        },\r",
+							"         \"MetadataGroups\": {\r",
+							"            \"type\": \"array\"\r",
+							"        },\r",
+							"         \"ChargePoint\": {\r",
+							"            \"type\": \"object\"\r",
+							"        },\r",
+							"         \"UserComment\": {\r",
+							"            \"type\": \"object\"\r",
+							"        },\r",
+							"    \"required\": [\"ChargerTypes, ConnectionTypes\", \"CurrentTypes\", \"Countries\", \"DataProviders\", \"Operators\", \"StatusTypes\", \"SubmissionStatusTypes\", \"UsageTypes\", \"UserCommentTypes\", \"CheckinStatusTypes\", \"DataTypes\", \"MetadataGroups\", \"ChargePoint\", \"UserComment\"]\r",
+							"    }\r",
+							"};\r",
+							"\r",
+							"const response = pm.response.json();\r",
+							"\r",
+							"//Verify status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"//Verify schema\r",
+							"pm.test(\"Response matches schema\", function () {\r",
+							"    pm.expect(tv4.validate(response, schemaReferenceData), tv4.error).to.be.true;\r",
+							"});\r",
+							"\r",
+							"//Verify fields and properties\r",
+							"pm.test(\"StatusTypes contain expected values\", () => {\r",
+							"    const titles = response.StatusTypes.map(s => s.Title);\r",
+							"    pm.expect(titles).to.include.members (\r",
+							"        [\"Operational\", \"Not Operational\", \"Planned For Future Date\"]\r",
+							"    );\r",
+							"});\r",
+							"\r",
+							"pm.test(\"UsageTypes contain expected values\", () => {\r",
+							"    const titles = response.UsageTypes.map(u => u.Title);\r",
+							"    pm.expect(titles).to.include.members(\r",
+							"        [\"Public\",  \"Private - For Staff, Visitors or Customers\", \"Private - Restricted Access\"]\r",
+							"    );\r",
+							"});\r",
+							"\r",
+							"pm.test(\"CurrentTypes contain AC and DC\", () => {\r",
+							"    const titles = response.CurrentTypes.map(c => c.Title);\r",
+							"    pm.expect(titles).to.include.members([\"AC (Single-Phase)\", \"AC (Three-Phase)\", \"DC\"]);\r",
+							"});\r",
+							"\r",
+							"//Verify response time\r",
+							"pm.test(\"Response time is under 1000ms\", () => {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.openchargemap.io/v3/referencedata/?key=9bb03e5b-0fb2-4916-9b2b-26c6bd27a56a",
+					"protocol": "https",
+					"host": [
+						"api",
+						"openchargemap",
+						"io"
+					],
+					"path": [
+						"v3",
+						"referencedata",
+						""
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "9bb03e5b-0fb2-4916-9b2b-26c6bd27a56a"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "poi",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const schema = {\r",
+							"    \"type\": \"array\",\r",
+							"    \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"            \"ID\": { \"type\": \"number\" },\r",
+							"            \"UUID\": { \"type\": \"string\" },\r",
+							"            \"AddressInfo\": {\r",
+							"                \"type\": \"object\",\r",
+							"                \"properties\": {\r",
+							"                    \"Title\": { \"type\": \"string\" },\r",
+							"                    \"AddressLine1\": { \"type\": \"string\" },\r",
+							"                    \"Town\": { \"type\": \"string\" },\r",
+							"                    \"Country\": {\r",
+							"                        \"type\": \"object\",\r",
+							"                        \"properties\": {\r",
+							"                            \"ISOCode\": { \"type\": \"string\" },\r",
+							"                            \"Title\": { \"type\": \"string\" }\r",
+							"                        },  \r",
+							"                        \"required\": [\"ISOCode\", \"Title\"]\r",
+							"                    },\r",
+							"                    \"Latitude\": { \"type\": \"number\" },\r",
+							"                    \"Longitude\": { \"type\": \"number\" },\r",
+							"                    \"Distance\":{ \"type\": \"number\" },\r",
+							"                },\r",
+							"                \"required\": [\"Title\", \"AddressLine1\", \"Town\", \"Country\",\"Latitude\", \"Longitude\",\"Distance\"]\r",
+							"            },\r",
+							"            \"Connections\": {\r",
+							"                \"type\": \"array\",\r",
+							"                \"items\": {\r",
+							"                    \"type\": \"object\",\r",
+							"                    \"properties\": {\r",
+							"                        \"ID\": { \"type\": \"number\" },\r",
+							"                        \"ConnectionType\": {\r",
+							"                            \"type\": \"object\",\r",
+							"                            \"properties\": {\r",
+							"                                \"Title\": { \"type\": \"string\" }\r",
+							"                            },\r",
+							"                            \"required\": [\"Title\"]\r",
+							"                        }\r",
+							"                    },\r",
+							"                    \"required\": [\"ID\", \"ConnectionType\"]\r",
+							"                }\r",
+							"            }\r",
+							"        },\r",
+							"        \"required\": [\"ID\", \"UUID\", \"AddressInfo\", \"Connections\"]\r",
+							"    }\r",
+							"};\r",
+							"const response = pm.response.json();\r",
+							"\r",
+							"//Verify status\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"//Verify schema\r",
+							"pm.test(\"Response matches schema\", function () {\r",
+							"    pm.expect(tv4.validate(response, schema), tv4.error).to.be.true;\r",
+							"});\r",
+							"\r",
+							"//Verify station fields and properties\r",
+							"pm.test(\"Each station has required fields\", () => {\r",
+							"    response.forEach(station => {\r",
+							"        pm.expect(station).to.have.property(\"ID\");\r",
+							"        pm.expect(station).to.have.property(\"UUID\");\r",
+							"        pm.expect(station).to.have.property(\"AddressInfo\");\r",
+							"        pm.expect(station).to.have.property(\"Connections\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"AddressInfo contains mandatory fields\", () => {\r",
+							"    response.forEach(station => {\r",
+							"        pm.expect(station.AddressInfo).to.have.property(\"Title\");\r",
+							"        pm.expect(station.AddressInfo).to.have.property(\"AddressLine1\");\r",
+							"        pm.expect(station.AddressInfo).to.have.property(\"Country\");\r",
+							"        pm.expect(station.AddressInfo.Country).to.have.property(\"ISOCode\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Connections contain valid objects\", () => {\r",
+							"    response.forEach(station => {\r",
+							"        if (station.Connections && station.Connections.length > 0) {\r",
+							"            station.Connections.forEach(conn => {\r",
+							"                pm.expect(conn).to.have.property(\"ID\");\r",
+							"                pm.expect(conn).to.have.property(\"ConnectionType\");\r",
+							"                pm.expect(conn.ConnectionType).to.have.property(\"Title\");\r",
+							"            });\r",
+							"        }\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"pm.test(\"At least one station has available connections\", () => {\r",
+							"    const hasConnections = response.some(station => station.Connections.length > 0);\r",
+							"    pm.expect(hasConnections).to.be.true;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"All stations have valid country codes\", () => {\r",
+							"    const validISO = [\"US\", \"GB\", \"DE\", \"FR\"];\r",
+							"    response.forEach(station => {\r",
+							"        pm.expect(validISO).to.include(station.AddressInfo.Country.ISOCode);\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"//Verify response time\r",
+							"pm.test(\"Response time is under 1000ms\", () => {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.openchargemap.io/v3/poi?key=9bb03e5b-0fb2-4916-9b2b-26c6bd27a56a&countrycode=US&maxresults=2&Latitude=43&Longitude=-70.5&distance=20",
+					"protocol": "https",
+					"host": [
+						"api",
+						"openchargemap",
+						"io"
+					],
+					"path": [
+						"v3",
+						"poi"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "9bb03e5b-0fb2-4916-9b2b-26c6bd27a56a"
+						},
+						{
+							"key": "output",
+							"value": "json",
+							"disabled": true
+						},
+						{
+							"key": "countrycode",
+							"value": "US"
+						},
+						{
+							"key": "maxresults",
+							"value": "2"
+						},
+						{
+							"key": "Latitude",
+							"value": "43"
+						},
+						{
+							"key": "Longitude",
+							"value": "-70.5"
+						},
+						{
+							"key": "distance",
+							"value": "20"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
